@@ -1,0 +1,13 @@
+services:
+  mongo:
+    image: mongo:7
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - lms_mongo_data:/data/db
+    environment:
+      MONGO_INITDB_DATABASE: lms
+
+volumes:
+  lms_mongo_data:

@@ -1,0 +1,238 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #f4f6fb;
+  --foreground: #0c1222;
+  --surface: rgba(255, 255, 255, 0.78);
+  --surface-elevated: rgba(255, 255, 255, 0.92);
+  --accent: #7c3aed;
+  --accent-secondary: #db2777;
+  --accent-muted: #a78bfa;
+  --border: rgba(12, 18, 34, 0.09);
+  --ring: rgba(124, 58, 237, 0.35);
+  --success: #059669;
+  --danger: #dc2626;
+}
+
+.dark {
+  --background: #050810;
+  --foreground: #f1f5f9;
+  --surface: rgba(15, 23, 42, 0.55);
+  --surface-elevated: rgba(30, 41, 59, 0.72);
+  --accent: #a78bfa;
+  --accent-secondary: #f472b6;
+  --accent-muted: #7c3aed;
+  --border: rgba(148, 163, 184, 0.14);
+  --ring: rgba(167, 139, 250, 0.4);
+  --success: #34d399;
+  --danger: #f87171;
+}
+
+html {
+  color-scheme: light;
+  scroll-behavior: smooth;
+}
+
+@keyframes dashboard-page-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-dashboard-page-in {
+  animation: dashboard-page-in 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .ambient-orb {
+    animation: none !important;
+  }
+  .animate-dashboard-page-in {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--accent) 35%, transparent);
+  color: var(--foreground);
+}
+
+body {
+  @apply antialiased min-h-screen;
+  color: var(--foreground);
+  background-color: var(--background);
+  background-image:
+    radial-gradient(ellipse 100% 80% at 50% -30%, rgba(124, 58, 237, 0.18), transparent 55%),
+    radial-gradient(ellipse 70% 50% at 100% 10%, rgba(219, 39, 119, 0.1), transparent 50%),
+    radial-gradient(ellipse 60% 40% at 0% 80%, rgba(14, 165, 233, 0.08), transparent 45%);
+}
+
+.dark body {
+  background-image:
+    radial-gradient(ellipse 100% 80% at 50% -25%, rgba(124, 58, 237, 0.28), transparent 55%),
+    radial-gradient(ellipse 70% 50% at 100% 0%, rgba(244, 114, 182, 0.08), transparent 50%),
+    radial-gradient(ellipse 50% 35% at 10% 90%, rgba(56, 189, 248, 0.06), transparent 50%);
+}
+
+@layer components {
+  .field-control {
+    @apply w-full rounded-xl border bg-[var(--surface)] px-4 py-2.5 text-sm outline-none transition-[box-shadow,border-color,background-color] duration-200 ease-out;
+    border-color: var(--border);
+    box-shadow: 0 1px 2px rgba(12, 18, 34, 0.04);
+  }
+  .field-control::placeholder {
+    @apply text-slate-400 dark:text-slate-500;
+  }
+  .field-control:focus {
+    border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
+    box-shadow:
+      0 0 0 3px var(--ring),
+      0 4px 14px rgba(124, 58, 237, 0.12);
+  }
+  .dark .field-control:focus {
+    box-shadow:
+      0 0 0 3px var(--ring),
+      0 4px 20px rgba(124, 58, 237, 0.15);
+  }
+}
+
+@layer utilities {
+  .glass-panel {
+    @apply border rounded-2xl backdrop-blur-md;
+    background: var(--surface);
+    border-color: var(--border);
+    box-shadow:
+      0 4px 24px rgba(12, 18, 34, 0.06),
+      0 1px 0 rgba(255, 255, 255, 0.5) inset;
+    transition:
+      box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 0.3s ease,
+      transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .dark .glass-panel {
+    box-shadow:
+      0 8px 32px rgba(0, 0, 0, 0.35),
+      0 1px 0 rgba(255, 255, 255, 0.06) inset;
+  }
+
+  .glass-panel-elevated {
+    @apply border rounded-2xl backdrop-blur-md;
+    background: var(--surface-elevated);
+    border-color: var(--border);
+    box-shadow:
+      0 20px 50px -12px rgba(12, 18, 34, 0.18),
+      0 0 0 1px rgba(255, 255, 255, 0.08) inset;
+    transition:
+      box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 0.3s ease,
+      transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .dark .glass-panel-elevated {
+    box-shadow:
+      0 28px 60px -16px rgba(0, 0, 0, 0.55),
+      0 0 0 1px rgba(255, 255, 255, 0.06) inset;
+  }
+
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-violet-600 via-fuchsia-600 to-rose-500;
+  }
+
+  .dark .text-gradient {
+    @apply from-violet-300 via-fuchsia-300 to-rose-300;
+  }
+
+  .ambient-dashboard {
+    pointer-events: none;
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+  }
+
+  /* No filter:blur — avoids GPU jank / tab freezes on Windows (especially with OneDrive). */
+  .ambient-orb {
+    position: absolute;
+    pointer-events: none;
+    border-radius: 50%;
+    opacity: 0.9;
+    animation: ambient-orb-drift 28s ease-in-out infinite;
+    will-change: transform;
+  }
+
+  @keyframes ambient-orb-drift {
+    0%,
+    100% {
+      transform: translate(0, 0) scale(1);
+    }
+    33% {
+      transform: translate(3%, -2%) scale(1.05);
+    }
+    66% {
+      transform: translate(-2%, 3%) scale(0.98);
+    }
+  }
+
+  .dark .ambient-orb {
+    opacity: 0.55;
+  }
+
+  .animate-in-up {
+    animation: inUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  @keyframes inUp {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .auth-aurora {
+    background-image:
+      radial-gradient(circle at 20% 30%, rgba(124, 58, 237, 0.2), transparent 42%),
+      radial-gradient(circle at 85% 20%, rgba(236, 72, 153, 0.16), transparent 38%),
+      radial-gradient(circle at 50% 90%, rgba(6, 182, 212, 0.12), transparent 40%);
+  }
+
+  .dark .auth-aurora {
+    background-image:
+      radial-gradient(circle at 25% 25%, rgba(139, 92, 246, 0.25), transparent 45%),
+      radial-gradient(circle at 80% 15%, rgba(244, 114, 182, 0.12), transparent 40%);
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: white !important;
+    background-image: none !important;
+  }
+  .print-card {
+    break-inside: avoid;
+    box-shadow: none !important;
+  }
+}
